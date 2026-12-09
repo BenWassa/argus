@@ -1,6 +1,6 @@
 # #325 — Symbols, scales and hierarchy: authored-learning plan
 
-**Status:** Greek authored lessons are **registered with owner approval on 2026-11-03**. SI and CAF are authored specifications, not production UI or changed Test banks. Revised 2026-11-03.
+**Status:** Greek authored lessons are **registered with owner approval on 2026-11-03**. SI Prefixes is **drafted as an unregistered curriculum** (2026-12-09; awaiting owner approval to register). CAF remains an authored specification. No production UI or Test bank is changed. Revised 2026-11-03.
 
 ## Ownership and acceptance boundaries
 
@@ -55,7 +55,7 @@ The existing Test remains `letter pair → name`. Writing glyphs, individual upp
 
 **Keys and error explanations:** `si-prefixes-item-09`: `10⁶ → mega (M)`; if `m` chosen: `M is mega, ten to positive six; m is milli, ten to negative three.` `si-prefixes-item-15`: `10⁻³ → milli (m)`. `si-prefixes-item-01`: `10³⁰ → quetta (Q)`; `si-prefixes-item-24`: `10⁻³⁰ → quecto (q)`. Distinguish `µ` (micro sign) from `μ` (Greek small mu) at the code-point layer even where fonts render identically. A conversion exercise, if later proposed, needs independently checked numeric keys and a *separate* assessed-skill decision; not part of this slice.
 
-**Next files after approval:** `src/domain/learning/authored/si-prefixes.ts` and matching independent audit test, using existing item IDs and BIPM data. An interactive log-scale renderer requires #296-owned primitives and separate UI sign-off. Do not change `catalogSeed.ts`.
+**Drafted 2026-12-09 (unregistered):** `src/domain/learning/authored/si-prefixes.ts`, its audit test and a runner walkthrough test, using existing item IDs and BIPM data; see the [source trace](ISSUE_296_AUTHORED_LESSONS_TRACE.md#si-prefixes-si-prefixes--drafted-not-registered). Registration needs owner approval. An interactive log-scale renderer requires #296-owned primitives and separate UI sign-off. Do not change `catalogSeed.ts`.
 
 ## CAF Rank Equivalencies — text-only hierarchy curriculum specification (later independent slice)
 

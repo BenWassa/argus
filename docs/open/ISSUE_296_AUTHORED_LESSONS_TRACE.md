@@ -1,6 +1,6 @@
 # Issue #296 — Authored lessons: source trace
 
-> **Status: Wave 1 authored and registered; Greek Alphabet and Vessel Day Shapes added 2026-11-03; Radio Procedure added 2026-11-06; Pixel acceptance pending.** Provenance for each hand-authored curriculum. It records where each step's content comes from and adds no source, convention or subject authority of its own. Scope and gate: [ISSUE_296_AUTHORED_LESSONS.md](ISSUE_296_AUTHORED_LESSONS.md).
+> **Status: Wave 1 authored and registered; Greek Alphabet and Vessel Day Shapes added 2026-11-03; Radio Procedure added 2026-11-06; SI Prefixes drafted, unregistered, 2026-12-09; Pixel acceptance pending.** Provenance for each hand-authored curriculum. It records where each step's content comes from and adds no source, convention or subject authority of its own. Scope and gate: [ISSUE_296_AUTHORED_LESSONS.md](ISSUE_296_AUTHORED_LESSONS.md).
 > **Authority:** the existing topic scope, Learn content and sources in [`bearingTopics.ts`](../../src/domain/navigation/bearingTopics.ts) and the scored banks in [`bearingBanks.ts`](../../src/domain/navigation/bearingBanks.ts), and for OODA Loop and Greek Alphabet the topics in [`catalogSeed.ts`](../../src/domain/library/catalogSeed.ts). For Vessel Day Shapes, authority is the existing maritime topic, scored bank and cited Collision Regulations linked below. For Radio Procedure it is [radioTopics.ts](../../src/domain/radio/radioTopics.ts) and the RIC-22 record in [ISSUE_150_RADIO_TEXT_PROGRAMME.md](ISSUE_150_RADIO_TEXT_PROGRAMME.md). Argus notation and exercise conventions keep their editorial status.
 
 ## OODA Loop (`ooda-loop`)
@@ -136,3 +136,25 @@ All item numbers use the prefix `radio-procedure-item-` (01 ACKNOWLEDGE, 02 AFFI
 Source check accepted 2026-11-06: the owner accepted this source check instead of a separate radio reviewer for this topic only; Signal Flags and the other wave 2 topics keep their review gate.
 
 **Cannot be verified from repo-recorded sources.** The repo records the RIC-22 check of every key as done by the implementer only; the independent ROC-M reviewer worksheet ([ISSUE_150_HUMAN_REVIEW.md](ISSUE_150_HUMAN_REVIEW.md)) is blank, and SAY AGAIN is a composition from §4.13, not a quotation of Appendix A. RIC-22 itself was not re-read in this pass. Three explanation lines are paraphrases rather than quotations and should be read by the reviewer: GO AHEAD (“tells the other station to proceed with its message”, direction implied by the call), STAND BY (“wait and I will call you”), and the stage 4 summary (“Name who you call first, then THIS IS, then yourself, then invite a reply”, a paraphrase of the Learn table). The Learn “Broadcast” row and the 12 unscored Appendix A words are not taught.
+
+## SI Prefixes (`si-prefixes`) — drafted, not registered
+
+Curriculum: [si-prefixes.ts](../../src/domain/learning/authored/si-prefixes.ts). Verification: [si-prefixes.test.ts](../../src/domain/learning/authored/si-prefixes.test.ts) and the runner walkthrough [SiPrefixesWalkthrough.test.tsx](../../src/features/learn/stage/SiPrefixesWalkthrough.test.tsx). **Not in `AUTHORED`**; the app still serves generated SI lessons. Drafted 2026-12-09 from the #325 specification.
+
+Topic/item authority: `SI_PREFIXES` and the `si-prefixes` Learn content in [`catalogSeed.ts`](../../src/domain/library/catalogSeed.ts), which cites the BIPM SI Brochure (9th edition). No source is added. The test checks all 24 power → "name (symbol)" strings against the catalog and, independently, the 24 exponents against the BIPM table order; it also checks that micro uses the micro sign U+00B5 and that Greek mu U+03BC never appears.
+
+All item numbers use the prefix `si-prefixes-item-`.
+
+| Stage ID / Title | New items | Instruction and contrasts traced | Existing Learn source |
+| --- | --- | --- | --- |
+| `everyday-anchors` / Everyday Anchors | `10` kilo, `09` mega, `15` milli, `16` micro | M vs m; micro vs milli | "Symbols are case-sensitive … M (mega) differs from m (milli)"; "micro uses Greek mu (µ)"; "multiples use capitals except da, h, k" |
+| `increasing-magnitudes` / Increasing Magnitudes | `08` giga, `07` tera, `06` peta, `05` exa | Adjacent 10³ steps | "Above kilo and below milli, steps are 10³" |
+| `largest-multiples` / Largest Multiples | `04` zetta, `03` yotta, `02` ronna, `01` quetta | Q vs R; Y vs Z | Overview: "Ronna, quetta, ronto and quecto were added in 2022" |
+| `small-submultiples` / Small Submultiples | `17` nano, `18` pico, `19` femto, `20` atto | p vs P (only after pico is introduced); a vs f | 10³-step and case bullets |
+| `smallest-submultiples` / Smallest Submultiples | `21` zepto, `22` yocto, `23` ronto, `24` quecto | q vs Q; r vs R | 2022 overview; case bullet |
+| `near-the-base` / Near the Base | `12` deca, `11` hecto, `13` deci, `14` centi | da vs d; c vs h | "Between them, hecto, deca, deci and centi step by one power"; "Deca alone has two letters (da)" |
+| `mixed-magnitudes` / Mixed Magnitudes | none | Mixed review of the case pairs and micro | All of the above |
+
+Every choice uses four catalog answers, answer-first in the data; the runner shuffles. Explanations restate the item's own power and answer, plus the show cue. There is no conversion, unit-writing or reverse-recall exercise; the topic's limitations exclude these. The spec's log-scale renderer is not included because it needs #296-owned UI primitives and separate sign-off; lessons render as text.
+
+**To register:** after owner approval, add `'si-prefixes': siPrefixesCurriculum` to `AUTHORED`, add the id to `registry.test.ts`, and flip the "is not served yet" assertion in `si-prefixes.test.ts`.
