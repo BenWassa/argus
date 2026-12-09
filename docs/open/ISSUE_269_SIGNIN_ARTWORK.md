@@ -25,7 +25,7 @@ These are Chromium captures of the real `tokens.css`, `global.css` and `SignInSc
 | Desktop 1280 × 800 | [desktop](assets/issue-269/signin-proposal-desktop.png) |
 | Short landscape 844 × 390 | [landscape](assets/issue-269/signin-proposal-landscape.png) |
 
-Observation, not caused by the artwork: at 320px "Continue with Google" wraps onto two lines with the current button CSS.
+At 320px "Continue with Google" used to wrap onto two lines. A small-screen padding rule (2026-12-09, in production CSS) now keeps it on one line; it can still wrap under large text.
 
 ## Owner decisions needed
 
