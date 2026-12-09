@@ -27,7 +27,7 @@ Safety and procedure text requires the independent domain review in the earlier 
 | **2: Radio Procedure approved** | Radio Procedure (#150) | Authored curriculum registered on 2026-11-06 after the owner accepted a source check in place of a separate radio reviewer for this topic only. Every line restates RIC-22 text already in the app; three paraphrased lines are listed in the trace. |
 | **2: Vessel Day Shapes approved** | Vessel Day Shapes (#147/#148) | Authored curriculum registered on 2026-11-03 after the owner accepted a source check in place of a separate maritime reviewer for this topic only. |
 
-The remaining "class B" topics (NATO, Compass Bearings, CAF ranks, SCUBA, Radio Numbers, SI Prefixes, Beaufort) keep the generated lessons. SI Prefixes, CAF ranks and Beaufort have drafted, unregistered authored curricula (2026-12-09). Neither needs outside review, only owner approval to register. Greek Alphabet now uses its registered authored curriculum.
+The remaining "class B" topics (NATO, Compass Bearings, CAF ranks, SCUBA, Radio Numbers, SI Prefixes, Beaufort) keep the generated lessons. SI Prefixes, CAF ranks, Beaufort and Compass Bearings have drafted, unregistered authored curricula (2026-12-09). Neither needs outside review, only owner approval to register. Greek Alphabet now uses its registered authored curriculum.
 
 Owner decision (2026-11-03), for every lesson: a first miss shows colour, a visual cue and a styled “Try again”, with no explanation. An explanation appears after a second miss, as today.
 

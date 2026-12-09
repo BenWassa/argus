@@ -1,6 +1,6 @@
 # Issue #296 — Authored lessons: source trace
 
-> **Status: Wave 1 authored and registered; Greek Alphabet and Vessel Day Shapes added 2026-11-03; Radio Procedure added 2026-11-06; SI Prefixes, CAF Rank Equivalencies and Beaufort Scale drafted, unregistered, 2026-12-09; Pixel acceptance pending.** Provenance for each hand-authored curriculum. It records where each step's content comes from and adds no source, convention or subject authority of its own. Scope and gate: [ISSUE_296_AUTHORED_LESSONS.md](ISSUE_296_AUTHORED_LESSONS.md).
+> **Status: Wave 1 authored and registered; Greek Alphabet and Vessel Day Shapes added 2026-11-03; Radio Procedure added 2026-11-06; SI Prefixes, CAF Rank Equivalencies, Beaufort Scale and Compass Bearings drafted, unregistered, 2026-12-09; Pixel acceptance pending.** Provenance for each hand-authored curriculum. It records where each step's content comes from and adds no source, convention or subject authority of its own. Scope and gate: [ISSUE_296_AUTHORED_LESSONS.md](ISSUE_296_AUTHORED_LESSONS.md).
 > **Authority:** the existing topic scope, Learn content and sources in [`bearingTopics.ts`](../../src/domain/navigation/bearingTopics.ts) and the scored banks in [`bearingBanks.ts`](../../src/domain/navigation/bearingBanks.ts), and for OODA Loop and Greek Alphabet the topics in [`catalogSeed.ts`](../../src/domain/library/catalogSeed.ts). For Vessel Day Shapes, authority is the existing maritime topic, scored bank and cited Collision Regulations linked below. For Radio Procedure it is [radioTopics.ts](../../src/domain/radio/radioTopics.ts) and the RIC-22 record in [ISSUE_150_RADIO_TEXT_PROGRAMME.md](ISSUE_150_RADIO_TEXT_PROGRAMME.md). Argus notation and exercise conventions keep their editorial status.
 
 ## OODA Loop (`ooda-loop`)
@@ -195,3 +195,19 @@ Authority: `BEAUFORT`, `BEAUFORT_AT_SEA` and `BEAUFORT_ON_LAND` in [`catalogSeed
 Every pictured show says the picture illustrates a range and "a still image cannot diagnose an exact force" (Learn guide wording). No choose step carries a picture. Measured-knot questions are formative teaching of the scored bands; the test parses the bands from the scored answers independently and checks every threshold. The topic's Test, item ids and answers are unchanged. The ledger's "can one photograph prove Force 8?" item and text-observation intervals are not included: the runner has no item-free choice step, and the observation intervals would need new keyed judgements.
 
 **To register:** add `'beaufort-wind-scale': beaufortWindScaleCurriculum` to `AUTHORED`, add the id to `registry.test.ts`, and flip the "is not served yet" assertion.
+
+## Compass Bearings (`cardinal-bearings`) — drafted, not registered
+
+Curriculum: [cardinal-bearings.ts](../../src/domain/learning/authored/cardinal-bearings.ts). Verification: [cardinal-bearings.test.ts](../../src/domain/learning/authored/cardinal-bearings.test.ts) and [DraftedCurriculaWalkthrough.test.tsx](../../src/features/learn/stage/DraftedCurriculaWalkthrough.test.tsx). **Not in `AUTHORED`.** Drafted 2026-12-09 from the #323 lesson outline (anchors → diagonals → read the ray and mixed rounds → wrap to 000°).
+
+Authority: the `cardinal-bearings` topic in [`catalogSeed.ts`](../../src/domain/library/catalogSeed.ts): eight point → degree items, the overview ("measured clockwise from north", "spaced by 45°", "0° for north; 360° represents the same direction … outside the chosen eight-value boundary") and its NOAA source. Dials use the existing `angle-dial` figure.
+
+| Stage ID / Title | Items | Content traced |
+| --- | --- | --- |
+| `four-anchors` / Four Anchors | 01 North, 03 East, 05 South, 07 West | Clockwise from north; East vs West contrast |
+| `between-the-anchors` / Between the Anchors | 02, 04, 06, 08 | 45° spacing; Southeast vs Southwest contrast |
+| `around-the-rose` / Around the Rose | all | Read four rays back to a point (formative); four degree recalls; 360° is north, written 0° |
+
+The test checks each point's degrees against the scored answer and as index × 45°, and checks every dial pointer against its item's bearing. Dial-reading questions never name the answer in the picture's alt text. Point-from-dial is the inverse the #323 issue says needs review *as a scored Test*; here it is formative only and adds no item.
+
+**To register:** add `'cardinal-bearings': cardinalBearingsCurriculum` to `AUTHORED`, add the id to `registry.test.ts`, and flip the "is not served yet" assertion.

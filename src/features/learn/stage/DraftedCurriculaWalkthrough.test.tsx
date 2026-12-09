@@ -5,15 +5,16 @@ import { seedLibrary } from '../../../domain/library/catalogSeed'
 import { siPrefixesCurriculum } from '../../../domain/learning/authored/si-prefixes'
 import { cafRankEquivalenciesCurriculum } from '../../../domain/learning/authored/caf-rank-equivalencies'
 import { beaufortWindScaleCurriculum } from '../../../domain/learning/authored/beaufort-wind-scale'
+import { cardinalBearingsCurriculum } from '../../../domain/learning/authored/cardinal-bearings'
 import type { Curriculum } from '../../../domain/learning/stages'
 import { StageRunner } from './StageRunner'
 
-/** #322/#325: drafted, unregistered curricula play end to end in the real runner before registration. */
+/** #322/#323/#325: drafted, unregistered curricula play end to end in the real runner before registration. */
 afterEach(cleanup)
 const topics = seedLibrary().topics
 const byId = new Map(topics.flatMap(topic => topic.items).map(item => [item.id!, item]))
 const itemFace = (id: string) => ({ front: byId.get(id)!.prompt, back: byId.get(id)!.answer })
-const DRAFTS: [string, Curriculum][] = [['si-prefixes', siPrefixesCurriculum], ['caf-rank-equivalencies', cafRankEquivalenciesCurriculum], ['beaufort-wind-scale', beaufortWindScaleCurriculum]]
+const DRAFTS: [string, Curriculum][] = [['si-prefixes', siPrefixesCurriculum], ['caf-rank-equivalencies', cafRankEquivalenciesCurriculum], ['beaufort-wind-scale', beaufortWindScaleCurriculum], ['cardinal-bearings', cardinalBearingsCurriculum]]
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
 
 describe('#325 drafted curricula walkthrough', () => {
