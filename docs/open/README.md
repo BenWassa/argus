@@ -17,4 +17,5 @@ This folder contains maintained specifications, active implementation plans, and
 
 When an implementation issue is completed, move its historical issue specification to `docs/closed/` and update all repository and GitHub-issue references. Keep follow-on active work in separate open documents rather than leaving completed specs in this folder indefinitely. Do not equate a merged PR with independent domain, owner, real-device, or release acceptance.
 
+- **Sign-in artwork (#269):** [replacement proposal](ISSUE_269_SIGNIN_ARTWORK.md) awaiting owner review; not wired in.
 - **Morse documentation hub:** [reading order, contracts and code maps](morse/README.md).
