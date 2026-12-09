@@ -1,6 +1,6 @@
 # #279 — Morse four-choice recognition and capped Speed sessions
 
-> **Status (2026-10-23):** Domain merged via [#285](https://github.com/BenWassa/argus/pull/285). Slices 1 and 2 (four answer tiles in Read and Listen, optional 10-letter Speed variant, formative `morseRecognition` persistence) are implemented in the recognition UI PR (branch `feat/279-recognition-ui`). **Slice 3 (adaptive speed weighting beyond the merged priority function), physical Pixel/Gboard/TalkBack verification and #113/IndexedDB integration are NOT complete.** Do not close #279.
+> **Status (2026-12-09):** Domain merged via [#285](https://github.com/BenWassa/argus/pull/285). Slices 1 and 2 (four answer tiles in Read and Listen, optional 10-letter Speed variant, formative `morseRecognition` persistence) are implemented in the recognition UI PR (branch `feat/279-recognition-ui`). Slice 3's closed-loop simulation review passed on 2026-12-09 (`src/domain/morse/recognition/simulation.test.ts`); no weighting change was needed. **Physical Pixel/Gboard/TalkBack verification (#281) and #113/IndexedDB integration are NOT complete.** Do not close #279.
 >
 > **Authority:** Maintained implementation contract for #279, subordinate to current `DESIGN.json`, `src/styles/tokens.css`, `src/shared/ui/SessionFrame.tsx` and the issue. The owner delegated the mockup-approval gate to the implementing agent on 2026-10-23; the decisions below are recorded under "Implemented UI decisions". That delegation is not a Pixel device sign-off.
 
@@ -80,4 +80,8 @@ Read and Listen no longer write `morsePractice`, so one derived read exists: `le
 
 ## Deferred
 
-Not done: real Pixel Chrome/PWA checks of Gboard suppression, touch, audio and vibration, and TalkBack (see #281); 200% text is covered only by an automated no-overflow check, not by a visual review; the optional round score and a "Switch to Read" audio-failure action; Slice 3 simulation review of E-slow versus Y-fast-wrong against the live store; and #113/IndexedDB integration. Historical elapsed-speed data cannot be inferred from `morsePractice`, `morseFluency`, Test or lesson histories.
+Not done: real Pixel Chrome/PWA checks of Gboard suppression, touch, audio and vibration, and TalkBack (see #281); 200% text is covered only by an automated no-overflow check, not by a visual review; the optional round score and a "Switch to Read" audio-failure action (both deliberately deferred UI decisions); and #113/IndexedDB integration.
+
+## Slice 3 simulation review (2026-12-09)
+
+`simulation.test.ts` drives simulated learners through the same `selectRecognitionLetter` → `recordRecognitionOutcome` loop the run uses. Findings: with E always correct at 9.5 s, Y always wrong at 0.7 s and six letters correct at 0.9 s over 400 prompts, Y sits at the 10 cap, E's priority is above the fluent letters but never more than 1.5× theirs, and late-run draw counts order Y > E ≥ fluent mean while every letter is still drawn (the 1-in-4 coverage draw). A 5-minute still-visible answer stores exactly 10 000 ms. Fewer than three timings give the same priority as the untimed stream. Null (invalid) timings never enter the median, and there are no back-to-back repeats. The merged formula stands unchanged; any retuning still waits for real distributions. Historical elapsed-speed data cannot be inferred from `morsePractice`, `morseFluency`, Test or lesson histories.
