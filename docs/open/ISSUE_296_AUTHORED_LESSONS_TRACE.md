@@ -1,6 +1,6 @@
 # Issue #296 — Authored lessons: source trace
 
-> **Status: Wave 1 authored and registered; Greek Alphabet and Vessel Day Shapes added 2026-11-03; Radio Procedure added 2026-11-06; SI Prefixes drafted, unregistered, 2026-12-09; Pixel acceptance pending.** Provenance for each hand-authored curriculum. It records where each step's content comes from and adds no source, convention or subject authority of its own. Scope and gate: [ISSUE_296_AUTHORED_LESSONS.md](ISSUE_296_AUTHORED_LESSONS.md).
+> **Status: Wave 1 authored and registered; Greek Alphabet and Vessel Day Shapes added 2026-11-03; Radio Procedure added 2026-11-06; SI Prefixes and CAF Rank Equivalencies drafted, unregistered, 2026-12-09; Pixel acceptance pending.** Provenance for each hand-authored curriculum. It records where each step's content comes from and adds no source, convention or subject authority of its own. Scope and gate: [ISSUE_296_AUTHORED_LESSONS.md](ISSUE_296_AUTHORED_LESSONS.md).
 > **Authority:** the existing topic scope, Learn content and sources in [`bearingTopics.ts`](../../src/domain/navigation/bearingTopics.ts) and the scored banks in [`bearingBanks.ts`](../../src/domain/navigation/bearingBanks.ts), and for OODA Loop and Greek Alphabet the topics in [`catalogSeed.ts`](../../src/domain/library/catalogSeed.ts). For Vessel Day Shapes, authority is the existing maritime topic, scored bank and cited Collision Regulations linked below. For Radio Procedure it is [radioTopics.ts](../../src/domain/radio/radioTopics.ts) and the RIC-22 record in [ISSUE_150_RADIO_TEXT_PROGRAMME.md](ISSUE_150_RADIO_TEXT_PROGRAMME.md). Argus notation and exercise conventions keep their editorial status.
 
 ## OODA Loop (`ooda-loop`)
@@ -139,7 +139,7 @@ Source check accepted 2026-11-06: the owner accepted this source check instead o
 
 ## SI Prefixes (`si-prefixes`) — drafted, not registered
 
-Curriculum: [si-prefixes.ts](../../src/domain/learning/authored/si-prefixes.ts). Verification: [si-prefixes.test.ts](../../src/domain/learning/authored/si-prefixes.test.ts) and the runner walkthrough [SiPrefixesWalkthrough.test.tsx](../../src/features/learn/stage/SiPrefixesWalkthrough.test.tsx). **Not in `AUTHORED`**; the app still serves generated SI lessons. Drafted 2026-12-09 from the #325 specification.
+Curriculum: [si-prefixes.ts](../../src/domain/learning/authored/si-prefixes.ts). Verification: [si-prefixes.test.ts](../../src/domain/learning/authored/si-prefixes.test.ts) and the runner walkthrough [DraftedCurriculaWalkthrough.test.tsx](../../src/features/learn/stage/DraftedCurriculaWalkthrough.test.tsx). **Not in `AUTHORED`**; the app still serves generated SI lessons. Drafted 2026-12-09 from the #325 specification.
 
 Topic/item authority: `SI_PREFIXES` and the `si-prefixes` Learn content in [`catalogSeed.ts`](../../src/domain/library/catalogSeed.ts), which cites the BIPM SI Brochure (9th edition). No source is added. The test checks all 24 power → "name (symbol)" strings against the catalog and, independently, the 24 exponents against the BIPM table order; it also checks that micro uses the micro sign U+00B5 and that Greek mu U+03BC never appears.
 
@@ -158,3 +158,22 @@ All item numbers use the prefix `si-prefixes-item-`.
 Every choice uses four catalog answers, answer-first in the data; the runner shuffles. Explanations restate the item's own power and answer, plus the show cue. There is no conversion, unit-writing or reverse-recall exercise; the topic's limitations exclude these. The spec's log-scale renderer is not included because it needs #296-owned UI primitives and separate sign-off; lessons render as text.
 
 **To register:** after owner approval, add `'si-prefixes': siPrefixesCurriculum` to `AUTHORED`, add the id to `registry.test.ts`, and flip the "is not served yet" assertion in `si-prefixes.test.ts`.
+
+## CAF Rank Equivalencies (`caf-rank-equivalencies`) — drafted, not registered
+
+Curriculum: [caf-rank-equivalencies.ts](../../src/domain/learning/authored/caf-rank-equivalencies.ts). Verification: [caf-rank-equivalencies.test.ts](../../src/domain/learning/authored/caf-rank-equivalencies.test.ts) and [DraftedCurriculaWalkthrough.test.tsx](../../src/features/learn/stage/DraftedCurriculaWalkthrough.test.tsx). **Not in `AUTHORED`.** Drafted 2026-12-09 from the #325 specification.
+
+Topic/item authority: `CAF_RANK_LEVELS` and `cafRankEquivalenciesTopic()` in [`cafRankTopic.ts`](../../src/domain/military/cafRankTopic.ts), which cite QR&O 3.01/3.08, CAFMPI 01/26 and the CAF military ranks page. The curriculum reads every prompt, answer and option from the topic's own 38 items at load time. It does not retype them.
+
+| Stage ID / Title | Levels | Contrast and note traced | Existing source |
+| --- | --- | --- | --- |
+| `junior-ranks` / Junior Ranks | 19, 18, 17, 16 | Master Sailor vs Sailor 1st Class; appointment note | Learn bullets "MCpl/MS is an appointment…" and "…splits the one Private/Aviator rank into Basic and Trained" |
+| `sergeants-to-chiefs` / Sergeants to Chiefs | 15, 14, 13, 12 | CPO2 vs CPO1 | Ladder table |
+| `cadets-and-junior-officers` / Cadets and Junior Officers | 11, 10, 9, 8 | Sub-Lieutenant vs Lieutenant(N) | Ladder table |
+| `senior-officers` / Senior Officers | 7, 6, 5 | Captain(N) is Colonel, not Captain (spec key for `item-05`) | Ladder table |
+| `general-and-flag-officers` / General and Flag Officers | 4, 3, 2, 1 | Rear-Admiral vs Commodore | Ladder table |
+| `mixed-hierarchy` / Mixed Hierarchy | 5, 8, 9, 16, 17, 18, 13, 3 | Sailor 2nd vs 3rd Class | Learn bullet "QR&O 3.01 defines 17 statutory ranks…" |
+
+Each level is shown as one text row (Army, RCAF, RCN with abbreviations) and asked in both directions. Distractors are known traps first (Colonel/Captain, MCpl/Cpl, Basic/Trained), then the nearest levels in the same direction. The spec's parallel-ladder primitive is not included because it needs #296-owned UI. There are no insignia or images (#178 licence closed), and no command, seniority or qualification claim.
+
+**To register:** add `'caf-rank-equivalencies': cafRankEquivalenciesCurriculum` to `AUTHORED`, add the id to `registry.test.ts`, and flip the "is not served yet" assertion.

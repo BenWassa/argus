@@ -3,17 +3,20 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { seedLibrary } from '../../../domain/library/catalogSeed'
 import { siPrefixesCurriculum } from '../../../domain/learning/authored/si-prefixes'
+import { cafRankEquivalenciesCurriculum } from '../../../domain/learning/authored/caf-rank-equivalencies'
+import type { Curriculum } from '../../../domain/learning/stages'
 import { StageRunner } from './StageRunner'
 
-/** #325: the drafted SI curriculum plays end to end in the real runner before it is registered. */
+/** #325: drafted, unregistered curricula play end to end in the real runner before registration. */
 afterEach(cleanup)
-const topic = seedLibrary().topics.find(entry => entry.id === 'si-prefixes')!
-const byId = new Map(topic.items.map(item => [item.id!, item]))
+const topics = seedLibrary().topics
+const byId = new Map(topics.flatMap(topic => topic.items).map(item => [item.id!, item]))
 const itemFace = (id: string) => ({ front: byId.get(id)!.prompt, back: byId.get(id)!.answer })
+const DRAFTS: [string, Curriculum][] = [['si-prefixes', siPrefixesCurriculum], ['caf-rank-equivalencies', cafRankEquivalenciesCurriculum]]
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
 
-describe('#325 SI prefixes walkthrough', () => {
-  it.each(siPrefixesCurriculum.stages.map(stage => [stage.id, stage] as const))('%s can be completed', (_id, stage) => {
+describe('#325 drafted curricula walkthrough', () => {
+  it.each(DRAFTS.flatMap(([topic, curriculum]) => curriculum.stages.map(stage => [`${topic}/${stage.id}`, stage] as const)))('%s can be completed', (_id, stage) => {
     const onFinish = vi.fn()
     render(<StageRunner stage={stage} itemFace={itemFace} itemFor={id => byId.get(id)} onFinish={onFinish} onExit={vi.fn()} />)
     for (const [index, step] of stage.steps.entries()) {
