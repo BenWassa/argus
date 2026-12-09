@@ -8,6 +8,7 @@ import { beaufortWindScaleCurriculum } from '../../../domain/learning/authored/b
 import { cardinalBearingsCurriculum } from '../../../domain/learning/authored/cardinal-bearings'
 import { natoPhoneticCurriculum } from '../../../domain/learning/authored/nato-phonetic'
 import { radiotelephonyNumbersCurriculum } from '../../../domain/learning/authored/radiotelephony-numbers'
+import { signalFlagsCurriculum } from '../../../domain/learning/authored/signal-flags'
 import type { Curriculum } from '../../../domain/learning/stages'
 import { StageRunner } from './StageRunner'
 
@@ -16,10 +17,10 @@ afterEach(cleanup)
 const topics = seedLibrary().topics
 const byId = new Map(topics.flatMap(topic => topic.items).map(item => [item.id!, item]))
 const itemFace = (id: string) => ({ front: byId.get(id)!.prompt, back: byId.get(id)!.answer })
-const DRAFTS: [string, Curriculum][] = [['si-prefixes', siPrefixesCurriculum], ['caf-rank-equivalencies', cafRankEquivalenciesCurriculum], ['beaufort-wind-scale', beaufortWindScaleCurriculum], ['cardinal-bearings', cardinalBearingsCurriculum], ['nato-phonetic', natoPhoneticCurriculum], ['radiotelephony-numbers', radiotelephonyNumbersCurriculum]]
+const DRAFTS: [string, Curriculum][] = [['si-prefixes', siPrefixesCurriculum], ['caf-rank-equivalencies', cafRankEquivalenciesCurriculum], ['beaufort-wind-scale', beaufortWindScaleCurriculum], ['cardinal-bearings', cardinalBearingsCurriculum], ['nato-phonetic', natoPhoneticCurriculum], ['radiotelephony-numbers', radiotelephonyNumbersCurriculum], ['signal-flags', signalFlagsCurriculum]]
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }))
 
-describe('#325 drafted curricula walkthrough', () => {
+describe('drafted, unregistered curricula walkthrough', () => {
   it.each(DRAFTS.flatMap(([topic, curriculum]) => curriculum.stages.map(stage => [`${topic}/${stage.id}`, stage] as const)))('%s can be completed', (_id, stage) => {
     const onFinish = vi.fn()
     render(<StageRunner stage={stage} itemFace={itemFace} itemFor={id => byId.get(id)} onFinish={onFinish} onExit={vi.fn()} />)
@@ -33,7 +34,7 @@ describe('#325 drafted curricula walkthrough', () => {
         case 'contrast': click(itemFace(step.answerItemId).front); go(); break
         case 'checkpoint':
           for (const id of step.itemIds) {
-            expect(screen.getByRole('heading', { name: itemFace(id).front })).toBeTruthy()
+            expect(screen.getByRole('heading', { name: byId.get(id)!.stimulus ? 'Which one is this?' : itemFace(id).front })).toBeTruthy()
             click('Reveal'); expect(screen.getByText(itemFace(id).back)).toBeTruthy(); click('Got it')
           }
           go(); break
