@@ -68,7 +68,7 @@ const GREEK_LETTERS = [
  * Environment and Climate Change Canada's Beaufort table, except force 12: ECCC
  * prints 64–71 knots, but WMO hurricane force is force 12 or over, unbounded.
  */
-const BEAUFORT = [
+export const BEAUFORT = [
   ['Force 0', 'Calm — less than 1 knot'],
   ['Force 1', 'Light air — 1–3 knots'],
   ['Force 2', 'Light breeze — 4–6 knots'],
@@ -85,7 +85,7 @@ const BEAUFORT = [
 ] as const
 
 /** ECCC's observed effects at sea, forces 0–12. Supporting cues; not scored. */
-const BEAUFORT_AT_SEA = [
+export const BEAUFORT_AT_SEA = [
   'Sea surface like a mirror, but not necessarily flat.',
   'Ripples with the appearance of scales are formed, but without foam crests.',
   'Small wavelets, still short but more pronounced. Crests do not break. When visibility good, horizon line always very clear.',
@@ -102,7 +102,7 @@ const BEAUFORT_AT_SEA = [
 ] as const
 
 /** ECCC's observed effects on land, forces 0–12. Supporting cues; not scored. */
-const BEAUFORT_ON_LAND = [
+export const BEAUFORT_ON_LAND = [
   'Smoke rises vertically.',
   'Direction of wind shown by smoke drift, but not wind vanes.',
   'Wind felt on face. Leaves rustle. Ordinary vane moved by wind.',

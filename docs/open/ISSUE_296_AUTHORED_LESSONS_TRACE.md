@@ -1,6 +1,6 @@
 # Issue #296 — Authored lessons: source trace
 
-> **Status: Wave 1 authored and registered; Greek Alphabet and Vessel Day Shapes added 2026-11-03; Radio Procedure added 2026-11-06; SI Prefixes and CAF Rank Equivalencies drafted, unregistered, 2026-12-09; Pixel acceptance pending.** Provenance for each hand-authored curriculum. It records where each step's content comes from and adds no source, convention or subject authority of its own. Scope and gate: [ISSUE_296_AUTHORED_LESSONS.md](ISSUE_296_AUTHORED_LESSONS.md).
+> **Status: Wave 1 authored and registered; Greek Alphabet and Vessel Day Shapes added 2026-11-03; Radio Procedure added 2026-11-06; SI Prefixes, CAF Rank Equivalencies and Beaufort Scale drafted, unregistered, 2026-12-09; Pixel acceptance pending.** Provenance for each hand-authored curriculum. It records where each step's content comes from and adds no source, convention or subject authority of its own. Scope and gate: [ISSUE_296_AUTHORED_LESSONS.md](ISSUE_296_AUTHORED_LESSONS.md).
 > **Authority:** the existing topic scope, Learn content and sources in [`bearingTopics.ts`](../../src/domain/navigation/bearingTopics.ts) and the scored banks in [`bearingBanks.ts`](../../src/domain/navigation/bearingBanks.ts), and for OODA Loop and Greek Alphabet the topics in [`catalogSeed.ts`](../../src/domain/library/catalogSeed.ts). For Vessel Day Shapes, authority is the existing maritime topic, scored bank and cited Collision Regulations linked below. For Radio Procedure it is [radioTopics.ts](../../src/domain/radio/radioTopics.ts) and the RIC-22 record in [ISSUE_150_RADIO_TEXT_PROGRAMME.md](ISSUE_150_RADIO_TEXT_PROGRAMME.md). Argus notation and exercise conventions keep their editorial status.
 
 ## OODA Loop (`ooda-loop`)
@@ -177,3 +177,21 @@ Topic/item authority: `CAF_RANK_LEVELS` and `cafRankEquivalenciesTopic()` in [`c
 Each level is shown as one text row (Army, RCAF, RCN with abbreviations) and asked in both directions. Distractors are known traps first (Colonel/Captain, MCpl/Cpl, Basic/Trained), then the nearest levels in the same direction. The spec's parallel-ladder primitive is not included because it needs #296-owned UI. There are no insignia or images (#178 licence closed), and no command, seniority or qualification claim.
 
 **To register:** add `'caf-rank-equivalencies': cafRankEquivalenciesCurriculum` to `AUTHORED`, add the id to `registry.test.ts`, and flip the "is not served yet" assertion.
+
+## Beaufort Scale (`beaufort-wind-scale`) — drafted, not registered
+
+Curriculum: [beaufort-wind-scale.ts](../../src/domain/learning/authored/beaufort-wind-scale.ts). Verification: [beaufort-wind-scale.test.ts](../../src/domain/learning/authored/beaufort-wind-scale.test.ts) and [DraftedCurriculaWalkthrough.test.tsx](../../src/features/learn/stage/DraftedCurriculaWalkthrough.test.tsx). **Not in `AUTHORED`.** Drafted 2026-12-09 from the #322 ledger ([step keys](ISSUE_322_AUTHORED_STEP_KEYS.md#beaufort--detailed-exercise-and-remediation-map)).
+
+Authority: `BEAUFORT`, `BEAUFORT_AT_SEA` and `BEAUFORT_ON_LAND` in [`catalogSeed.ts`](../../src/domain/library/catalogSeed.ts), now exported and read directly (ECCC table; force 12 as 64 knots or more per WMO/Met Office). Pictures are the four approved #129 panels via `beaufortPanel()` in [`weatherVisuals.ts`](../../src/domain/library/weatherVisuals.ts), unchanged; the Learn guide renders from the same rows. No source or asset is added.
+
+| Stage ID / Title | Forces | Content traced |
+| --- | --- | --- |
+| `calm-to-gentle` / Calm to Gentle | 0–3 | Force → term and range; ECCC sea/land effects verbatim; panel 0–3; contrast Gentle vs Light breeze |
+| `breeze-builds` / Breeze Builds | 4–6 | As above, panel 4–6; measured 17 kt → Force 5 and 22 kt → Force 6 (ledger's teaching examples) |
+| `gale-and-storm` / Gale and Storm | 7–12 | As above, panels 7–9 and 10–12; contrast Strong gale vs Strong breeze |
+| `thresholds` / Thresholds | 3–12 | Measured knots either side of 10/11, 16/17, 27/28, 33/34, 40/41, 63/64; one force per speed |
+| `mixed-wind-scale` / Mixed Wind Scale | mixed | Interleaved force → answer; summary restates the topic limitation (not a forecast) |
+
+Every pictured show says the picture illustrates a range and "a still image cannot diagnose an exact force" (Learn guide wording). No choose step carries a picture. Measured-knot questions are formative teaching of the scored bands; the test parses the bands from the scored answers independently and checks every threshold. The topic's Test, item ids and answers are unchanged. The ledger's "can one photograph prove Force 8?" item and text-observation intervals are not included: the runner has no item-free choice step, and the observation intervals would need new keyed judgements.
+
+**To register:** add `'beaufort-wind-scale': beaufortWindScaleCurriculum` to `AUTHORED`, add the id to `registry.test.ts`, and flip the "is not served yet" assertion.
