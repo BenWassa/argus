@@ -8,7 +8,7 @@ import { radioTopics } from '../radio/radioTopics'
 import { cloudTopic } from './cloudTopic'
 import { beaufortVisualGuide } from './weatherVisuals'
 
-const NATO = [
+export const NATO = [
   'Alfa', 'Bravo', 'Charlie', 'Delta', 'Echo', 'Foxtrot', 'Golf', 'Hotel',
   'India', 'Juliett', 'Kilo', 'Lima', 'Mike', 'November', 'Oscar', 'Papa',
   'Quebec', 'Romeo', 'Sierra', 'Tango', 'Uniform', 'Victor', 'Whiskey',
@@ -36,7 +36,7 @@ const BEARINGS = [
 ] as const
 
 /** ISED RIC-22 §4.3, spellings and hyphenation exactly as printed. RIC-21 §5.3 prints the same forms. */
-const RADIOTELEPHONY_NUMBERS = [
+export const RADIOTELEPHONY_NUMBERS = [
   ['0', 'ZE-RO'], ['1', 'WUN'], ['2', 'TOO'], ['3', 'TREE'], ['4', 'FOW-er'],
   ['5', 'FIFE'], ['6', 'SIX'], ['7', 'SEV-en'], ['8', 'AIT'], ['9', 'NIN-er'],
   ['Decimal', 'DAY-SEE-MAL'], ['Hundred', 'HUN-dred'], ['Thousand', 'TOU-SAND'],
