@@ -12,3 +12,4 @@ This folder archives completed GitHub issue specifications, prior research, rele
 - [Progress architecture before permanent learning](PROGRESS_ARCHITECTURE_2026_10_19.md): superseded on 2026-10-19; retained for rationale.
 
 - [October 15 execution checkpoint](NEXT_BATCHES_2026_10_15.md): historical PR and release-state table; the current queue is maintained in [docs/open/NEXT_BATCHES.md](../open/NEXT_BATCHES.md).
+- [October 22 execution checkpoint](NEXT_BATCHES_2026_10_22.md): issue reconciliation snapshot before most of its P1/P2 rows closed.
