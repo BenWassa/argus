@@ -23,7 +23,7 @@ Safety and procedure text requires the independent domain review in the earlier 
 | Wave | Topics | Ships when |
 |---|---|---|
 | **1: checkable, no outside review open** | Greek Alphabet · OODA Loop · Whole-Circle Bearings · Reciprocal Bearings · True & Magnetic North · Grid North & Map Bearings | Merged and registered: the bearing arithmetic is verified by test, OODA and Greek restate their own scored text and Learn content. Greek registration approved 2026-11-03. |
-| **2: gated on a review** | Signal Flags (drafted, unregistered; curriculum on this branch since 2026-12-09, ported from PR #344) · Marine Calling · Marine Priority Calls (#150) · Navigation Lights · Primary Survey · Firearm Safety | Drafted as data, **not registered** until the matching review is recorded. They keep the generated lessons, which only use already-shipped scored text, until then. |
+| **2: gated on a review** | Signal Flags (drafted, unregistered; ported from PR #344 on 2026-12-09) · Marine Calling · Marine Priority Calls (#150) · Navigation Lights · Primary Survey · Firearm Safety | Drafted as data, **not registered** until the matching review is recorded. They keep the generated lessons, which only use already-shipped scored text, until then. |
 | **2: Radio Procedure approved** | Radio Procedure (#150) | Authored curriculum registered on 2026-11-06 after the owner accepted a source check in place of a separate radio reviewer for this topic only. Every line restates RIC-22 text already in the app; three paraphrased lines are listed in the trace. |
 | **2: Vessel Day Shapes approved** | Vessel Day Shapes (#147/#148) | Authored curriculum registered on 2026-11-03 after the owner accepted a source check in place of a separate maritime reviewer for this topic only. |
 
