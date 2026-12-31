@@ -1,6 +1,6 @@
 # Issue #296 — Authored lessons: source trace
 
-> **Status: Wave 1 authored and registered; Greek Alphabet and Vessel Day Shapes added 2026-11-03; Radio Procedure added 2026-11-06; Pixel acceptance pending.** Provenance for each hand-authored curriculum. It records where each step's content comes from and adds no source, convention or subject authority of its own. Scope and gate: [ISSUE_296_AUTHORED_LESSONS.md](ISSUE_296_AUTHORED_LESSONS.md).
+> **Status: Wave 1 authored and registered; Greek Alphabet and Vessel Day Shapes added 2026-11-03; Radio Procedure added 2026-11-06; SI Prefixes, CAF Rank Equivalencies, Beaufort Scale, Compass Bearings, NATO Alphabet and Radio Numbers drafted, unregistered, 2026-12-09; Pixel acceptance pending.** Provenance for each hand-authored curriculum. It records where each step's content comes from and adds no source, convention or subject authority of its own. Scope and gate: [ISSUE_296_AUTHORED_LESSONS.md](ISSUE_296_AUTHORED_LESSONS.md).
 > **Authority:** the existing topic scope, Learn content and sources in [`bearingTopics.ts`](../../src/domain/navigation/bearingTopics.ts) and the scored banks in [`bearingBanks.ts`](../../src/domain/navigation/bearingBanks.ts), and for OODA Loop and Greek Alphabet the topics in [`catalogSeed.ts`](../../src/domain/library/catalogSeed.ts). For Vessel Day Shapes, authority is the existing maritime topic, scored bank and cited Collision Regulations linked below. For Radio Procedure it is [radioTopics.ts](../../src/domain/radio/radioTopics.ts) and the RIC-22 record in [ISSUE_150_RADIO_TEXT_PROGRAMME.md](ISSUE_150_RADIO_TEXT_PROGRAMME.md). Argus notation and exercise conventions keep their editorial status.
 
 ## OODA Loop (`ooda-loop`)
@@ -136,3 +136,88 @@ All item numbers use the prefix `radio-procedure-item-` (01 ACKNOWLEDGE, 02 AFFI
 Source check accepted 2026-11-06: the owner accepted this source check instead of a separate radio reviewer for this topic only; Signal Flags and the other wave 2 topics keep their review gate.
 
 **Cannot be verified from repo-recorded sources.** The repo records the RIC-22 check of every key as done by the implementer only; the independent ROC-M reviewer worksheet ([ISSUE_150_HUMAN_REVIEW.md](ISSUE_150_HUMAN_REVIEW.md)) is blank, and SAY AGAIN is a composition from §4.13, not a quotation of Appendix A. RIC-22 itself was not re-read in this pass. Three explanation lines are paraphrases rather than quotations and should be read by the reviewer: GO AHEAD (“tells the other station to proceed with its message”, direction implied by the call), STAND BY (“wait and I will call you”), and the stage 4 summary (“Name who you call first, then THIS IS, then yourself, then invite a reply”, a paraphrase of the Learn table). The Learn “Broadcast” row and the 12 unscored Appendix A words are not taught.
+
+## SI Prefixes (`si-prefixes`) — drafted, not registered
+
+Curriculum: [si-prefixes.ts](../../src/domain/learning/authored/si-prefixes.ts). Verification: [si-prefixes.test.ts](../../src/domain/learning/authored/si-prefixes.test.ts) and the runner walkthrough [DraftedCurriculaWalkthrough.test.tsx](../../src/features/learn/stage/DraftedCurriculaWalkthrough.test.tsx). **Not in `AUTHORED`**; the app still serves generated SI lessons. Drafted 2026-12-09 from the #325 specification.
+
+Topic/item authority: `SI_PREFIXES` and the `si-prefixes` Learn content in [`catalogSeed.ts`](../../src/domain/library/catalogSeed.ts), which cites the BIPM SI Brochure (9th edition). No source is added. The test checks all 24 power → "name (symbol)" strings against the catalog and, independently, the 24 exponents against the BIPM table order; it also checks that micro uses the micro sign U+00B5 and that Greek mu U+03BC never appears.
+
+All item numbers use the prefix `si-prefixes-item-`.
+
+| Stage ID / Title | New items | Instruction and contrasts traced | Existing Learn source |
+| --- | --- | --- | --- |
+| `everyday-anchors` / Everyday Anchors | `10` kilo, `09` mega, `15` milli, `16` micro | M vs m; micro vs milli | "Symbols are case-sensitive … M (mega) differs from m (milli)"; "micro uses Greek mu (µ)"; "multiples use capitals except da, h, k" |
+| `increasing-magnitudes` / Increasing Magnitudes | `08` giga, `07` tera, `06` peta, `05` exa | Adjacent 10³ steps | "Above kilo and below milli, steps are 10³" |
+| `largest-multiples` / Largest Multiples | `04` zetta, `03` yotta, `02` ronna, `01` quetta | Q vs R; Y vs Z | Overview: "Ronna, quetta, ronto and quecto were added in 2022" |
+| `small-submultiples` / Small Submultiples | `17` nano, `18` pico, `19` femto, `20` atto | p vs P (only after pico is introduced); a vs f | 10³-step and case bullets |
+| `smallest-submultiples` / Smallest Submultiples | `21` zepto, `22` yocto, `23` ronto, `24` quecto | q vs Q; r vs R | 2022 overview; case bullet |
+| `near-the-base` / Near the Base | `12` deca, `11` hecto, `13` deci, `14` centi | da vs d; c vs h | "Between them, hecto, deca, deci and centi step by one power"; "Deca alone has two letters (da)" |
+| `mixed-magnitudes` / Mixed Magnitudes | none | Mixed review of the case pairs and micro | All of the above |
+
+Every choice uses four catalog answers, answer-first in the data; the runner shuffles. Explanations restate the item's own power and answer, plus the show cue. There is no conversion, unit-writing or reverse-recall exercise; the topic's limitations exclude these. The spec's log-scale renderer is not included because it needs #296-owned UI primitives and separate sign-off; lessons render as text.
+
+**To register:** after owner approval, add `'si-prefixes': siPrefixesCurriculum` to `AUTHORED`, add the id to `registry.test.ts`, and flip the "is not served yet" assertion in `si-prefixes.test.ts`.
+
+## CAF Rank Equivalencies (`caf-rank-equivalencies`) — drafted, not registered
+
+Curriculum: [caf-rank-equivalencies.ts](../../src/domain/learning/authored/caf-rank-equivalencies.ts). Verification: [caf-rank-equivalencies.test.ts](../../src/domain/learning/authored/caf-rank-equivalencies.test.ts) and [DraftedCurriculaWalkthrough.test.tsx](../../src/features/learn/stage/DraftedCurriculaWalkthrough.test.tsx). **Not in `AUTHORED`.** Drafted 2026-12-09 from the #325 specification.
+
+Topic/item authority: `CAF_RANK_LEVELS` and `cafRankEquivalenciesTopic()` in [`cafRankTopic.ts`](../../src/domain/military/cafRankTopic.ts), which cite QR&O 3.01/3.08, CAFMPI 01/26 and the CAF military ranks page. The curriculum reads every prompt, answer and option from the topic's own 38 items at load time. It does not retype them.
+
+| Stage ID / Title | Levels | Contrast and note traced | Existing source |
+| --- | --- | --- | --- |
+| `junior-ranks` / Junior Ranks | 19, 18, 17, 16 | Master Sailor vs Sailor 1st Class; appointment note | Learn bullets "MCpl/MS is an appointment…" and "…splits the one Private/Aviator rank into Basic and Trained" |
+| `sergeants-to-chiefs` / Sergeants to Chiefs | 15, 14, 13, 12 | CPO2 vs CPO1 | Ladder table |
+| `cadets-and-junior-officers` / Cadets and Junior Officers | 11, 10, 9, 8 | Sub-Lieutenant vs Lieutenant(N) | Ladder table |
+| `senior-officers` / Senior Officers | 7, 6, 5 | Captain(N) is Colonel, not Captain (spec key for `item-05`) | Ladder table |
+| `general-and-flag-officers` / General and Flag Officers | 4, 3, 2, 1 | Rear-Admiral vs Commodore | Ladder table |
+| `mixed-hierarchy` / Mixed Hierarchy | 5, 8, 9, 16, 17, 18, 13, 3 | Sailor 2nd vs 3rd Class | Learn bullet "QR&O 3.01 defines 17 statutory ranks…" |
+
+Each level is shown as one text row (Army, RCAF, RCN with abbreviations) and asked in both directions. Distractors are known traps first (Colonel/Captain, MCpl/Cpl, Basic/Trained), then the nearest levels in the same direction. The spec's parallel-ladder primitive is not included because it needs #296-owned UI. There are no insignia or images (#178 licence closed), and no command, seniority or qualification claim.
+
+**To register:** add `'caf-rank-equivalencies': cafRankEquivalenciesCurriculum` to `AUTHORED`, add the id to `registry.test.ts`, and flip the "is not served yet" assertion.
+
+## Beaufort Scale (`beaufort-wind-scale`) — drafted, not registered
+
+Curriculum: [beaufort-wind-scale.ts](../../src/domain/learning/authored/beaufort-wind-scale.ts). Verification: [beaufort-wind-scale.test.ts](../../src/domain/learning/authored/beaufort-wind-scale.test.ts) and [DraftedCurriculaWalkthrough.test.tsx](../../src/features/learn/stage/DraftedCurriculaWalkthrough.test.tsx). **Not in `AUTHORED`.** Drafted 2026-12-09 from the #322 ledger ([step keys](ISSUE_322_AUTHORED_STEP_KEYS.md#beaufort--detailed-exercise-and-remediation-map)).
+
+Authority: `BEAUFORT`, `BEAUFORT_AT_SEA` and `BEAUFORT_ON_LAND` in [`catalogSeed.ts`](../../src/domain/library/catalogSeed.ts), now exported and read directly (ECCC table; force 12 as 64 knots or more per WMO/Met Office). Pictures are the four approved #129 panels via `beaufortPanel()` in [`weatherVisuals.ts`](../../src/domain/library/weatherVisuals.ts), unchanged; the Learn guide renders from the same rows. No source or asset is added.
+
+| Stage ID / Title | Forces | Content traced |
+| --- | --- | --- |
+| `calm-to-gentle` / Calm to Gentle | 0–3 | Force → term and range; ECCC sea/land effects verbatim; panel 0–3; contrast Gentle vs Light breeze |
+| `breeze-builds` / Breeze Builds | 4–6 | As above, panel 4–6; measured 17 kt → Force 5 and 22 kt → Force 6 (ledger's teaching examples) |
+| `gale-and-storm` / Gale and Storm | 7–12 | As above, panels 7–9 and 10–12; contrast Strong gale vs Strong breeze |
+| `thresholds` / Thresholds | 3–12 | Measured knots either side of 10/11, 16/17, 27/28, 33/34, 40/41, 63/64; one force per speed |
+| `mixed-wind-scale` / Mixed Wind Scale | mixed | Interleaved force → answer; summary restates the topic limitation (not a forecast) |
+
+Every pictured show says the picture illustrates a range and "a still image cannot diagnose an exact force" (Learn guide wording). No choose step carries a picture. Measured-knot questions are formative teaching of the scored bands; the test parses the bands from the scored answers independently and checks every threshold. The topic's Test, item ids and answers are unchanged. The ledger's "can one photograph prove Force 8?" item and text-observation intervals are not included: the runner has no item-free choice step, and the observation intervals would need new keyed judgements.
+
+**To register:** add `'beaufort-wind-scale': beaufortWindScaleCurriculum` to `AUTHORED`, add the id to `registry.test.ts`, and flip the "is not served yet" assertion.
+
+## Compass Bearings (`cardinal-bearings`) — drafted, not registered
+
+Curriculum: [cardinal-bearings.ts](../../src/domain/learning/authored/cardinal-bearings.ts). Verification: [cardinal-bearings.test.ts](../../src/domain/learning/authored/cardinal-bearings.test.ts) and [DraftedCurriculaWalkthrough.test.tsx](../../src/features/learn/stage/DraftedCurriculaWalkthrough.test.tsx). **Not in `AUTHORED`.** Drafted 2026-12-09 from the #323 lesson outline (anchors → diagonals → read the ray and mixed rounds → wrap to 000°).
+
+Authority: the `cardinal-bearings` topic in [`catalogSeed.ts`](../../src/domain/library/catalogSeed.ts): eight point → degree items, the overview ("measured clockwise from north", "spaced by 45°", "0° for north; 360° represents the same direction … outside the chosen eight-value boundary") and its NOAA source. Dials use the existing `angle-dial` figure.
+
+| Stage ID / Title | Items | Content traced |
+| --- | --- | --- |
+| `four-anchors` / Four Anchors | 01 North, 03 East, 05 South, 07 West | Clockwise from north; East vs West contrast |
+| `between-the-anchors` / Between the Anchors | 02, 04, 06, 08 | 45° spacing; Southeast vs Southwest contrast |
+| `around-the-rose` / Around the Rose | all | Read four rays back to a point (formative); four degree recalls; 360° is north, written 0° |
+
+The test checks each point's degrees against the scored answer and as index × 45°, and checks every dial pointer against its item's bearing. Dial-reading questions never name the answer in the picture's alt text. Point-from-dial is the inverse the #323 issue says needs review *as a scored Test*; here it is formative only and adds no item.
+
+**To register:** add `'cardinal-bearings': cardinalBearingsCurriculum` to `AUTHORED`, add the id to `registry.test.ts`, and flip the "is not served yet" assertion.
+
+## NATO Alphabet (`nato-phonetic`) and Radio Numbers (`radiotelephony-numbers`) — drafted, not registered
+
+Curricula: [nato-phonetic.ts](../../src/domain/learning/authored/nato-phonetic.ts) and [radiotelephony-numbers.ts](../../src/domain/learning/authored/radiotelephony-numbers.ts). Verification: [communications.test.ts](../../src/domain/learning/authored/communications.test.ts) and [DraftedCurriculaWalkthrough.test.tsx](../../src/features/learn/stage/DraftedCurriculaWalkthrough.test.tsx). **Not in `AUTHORED`.** Ported 2026-12-09 from draft PR #332 and rebuilt to the current rules: summary before the final checkpoint, title-case stage titles, explanation only after a second miss, and no claim taken from a source the topic does not cite. #332's two marine curricula stay there, gated on the #150 radio review; these two topics need no outside review.
+
+**NATO Alphabet.** Authority: the catalog's `NATO` list and the topic overview ("one standardized code word to each letter … The official spellings include Alfa and Juliett"), citing NATO. Six packets (A–E, F–J, K–N, O–R, S–V, W–Z), each shown and asked, with two review letters from the previous packet. "Alpha" and "Juliet" are distractors because the overview names the official forms. #332's RAMN "Juliet" note is dropped: RAMN is not a source of this topic. A final **Spell It Out** stage orders code words for MAP, RADIO, WINDY, QUICK, FOX and JUMP, as written practice only.
+
+**Radio Numbers.** Authority: the catalog's `RADIOTELEPHONY_NUMBERS` (ISED RIC-22 §4.3, printed spelling) and the topic's "How numbers are said on air" bullets. Four packets (0–3, 4–6, 7–9, markers), with the ordinary English word (THREE, FIVE, NINE…) as the usual wrong option. **Digits on Air** asks the four worked examples from the Learn bullets (75, 5,800, 11,000, 121.5); the test checks that each example appears in the topic's Learn text. No hearing or speaking claim is made.
+
+**To register:** add each curriculum to `AUTHORED`, add the ids to `registry.test.ts`, and flip the "is not served yet" assertions.

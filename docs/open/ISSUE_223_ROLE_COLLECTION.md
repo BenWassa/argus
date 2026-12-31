@@ -1,6 +1,6 @@
 # Issue #223 — Roles collection-first implementation review
 
-**Status:** implemented for code review on `feature/223-role-collection`; **owner visual approval, physical Pixel review and merge pending.** This document records what the branch proposes, not a deployed acceptance claim.
+**Status:** merged to `main` via #287; issue #223 closed. **Owner physical Pixel review remains outstanding.** The text below records what the branch proposed at review time.
 
 **Authority:** [issue #223](https://github.com/BenWassa/argus/issues/223), [Signal-on-Slate](../../DESIGN.md), [role runtime](ISSUE_197_ROLE_RUNTIME.md), [badge art approval](ISSUE_192_ROLE_BADGE_ART.md), [progress contract](PROGRESS_ARCHITECTURE.md).
 

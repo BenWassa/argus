@@ -272,3 +272,18 @@ button.signin-action .signin-spinner {
     transition: none;
   }
 }
+
+/* Small phones (320px): give the label room to stay on one line. It may still
+   wrap under large text, which is the right fallback. */
+@media (max-width: 360px) {
+  .signin-content {
+    padding-right: 0.85rem;
+    padding-left: 0.85rem;
+  }
+
+  button.signin-action {
+    gap: 9px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+}

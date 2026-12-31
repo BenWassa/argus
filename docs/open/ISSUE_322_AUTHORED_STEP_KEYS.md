@@ -1,6 +1,6 @@
 # #322 — Authored step and feedback ledger
 
-**Status:** Day Shapes implemented and registered (2026-11-03); maintained step ledger. Navigation Lights, SCUBA and Beaufort remain authoring specifications, with owner approval, runner integration and relevant expert/rights reviews pending. Companion: [curriculum/source plan](ISSUE_322_STAGED_CURRICULA.md) and [390px mockups](assets/issue-322/).
+**Status:** Day Shapes implemented and registered (2026-11-03); maintained step ledger. Beaufort is drafted as an unregistered curriculum (2026-12-09, [trace](ISSUE_296_AUTHORED_LESSONS_TRACE.md#beaufort-scale-beaufort-wind-scale--drafted-not-registered)); it awaits owner approval to register. Navigation Lights and SCUBA remain authoring specifications, with owner approval, runner integration and relevant expert/rights reviews pending. Companion: [curriculum/source plan](ISSUE_322_STAGED_CURRICULA.md) and [390px mockups](assets/issue-322/).
 
 ## Step conventions for #296 handoff
 
